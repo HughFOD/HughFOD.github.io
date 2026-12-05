@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: Dynasty Superflex Values · Hugh O'Donnell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=11">
+<meta name="description" content="Hugh O'Donnell, data scientist. Models on soccer betting, baseball umpires, river flows and natural gas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh O'Donnell">
+<meta property="og:title" content="Hugh O'Donnell">
+<meta property="og:description" content="Data scientist building models on soccer betting, baseball umpires, river flows and natural gas.">
+<meta property="og:image" content="https://hughod.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hughod.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.post{max-width:660px}
+.post h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 14px}
+.post .sub{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--dim);margin:0 0 40px}
+.post h3{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hot);margin:40px 0 10px;font-weight:400}
+.post p,.post li{font-size:18px;line-height:1.65;margin:0 0 14px}
+.post ul{padding-left:20px;margin:0 0 14px}
+.post .yours{border-left:3px dashed var(--hot);padding:4px 0 4px 16px;opacity:.85;font-style:italic}
+.post .links{display:flex;gap:12px;flex-wrap:wrap;margin:44px 0 0}
+.post .back{margin:28px 0 0;font-family:"Space Mono",monospace;font-size:12px}.post .back a{color:var(--dim)}
+.post code{font-family:"Space Mono",monospace;font-size:15px}
+</style></head>
+<body>
+<div class="wrap"><nav><a class="mark" href="../index.html">hughod.com</a><span class="tabs"><a href="../index.html">home</a><a href="../projects.html" class="on">projects</a><a href="../about.html">about</a><a href="../contact.html">contact</a></span></nav></div>
+<main class="wrap">
+<article class="post pagehead">
+  <p class="label">Notes · Project 07</p>
+  <h2>Dynasty Superflex Values</h2>
+  <p class="sub">Python · 2010–2025 data · 4 min read</p>
+
+  <h3>The question</h3>
+  <p>What is each dynasty rookie pick, from 1.01 to the end of round four, actually worth in my league? It's superflex, full PPR, tight ends get 1.5 a catch and passing TDs are worth 6. When does each position peak and fade, and how much more is a quarterback worth here than in a normal league?</p>
+
+  <h3>Why it's useful</h3>
+  <p>Most trade charts are built for 1QB leagues, or from crowd opinion. If they get the shape wrong you overpay for firsts or give away seconds and thirds for nothing.</p>
+
+  <h3>What I did</h3>
+  <ul><li>Scored every QB, RB, WR and TE season from 2010 to 2025 with my league's rules, using free nflverse data.</li><li>Worked out replacement level each season: fill every lineup with the best players, and the best one left over is the free option. A player's value is what he scores above that.</li><li>Valued every drafted player on his first five seasons, plus seasons six to ten projected from age curves for his position.</li><li>Rebuilt each 2010–2019 rookie draft from NFL draft pick, position and age, since there's no usable rookie ADP before 2020, and averaged what each pick returned.</li><li>Chose everything on 2010–2019, then tested it on the 2020–2023 classes using real rookie-draft ADP from MyFantasyLeague.</li></ul>
+
+  <h3>What I found</h3>
+  <p>Picks hold their value much longer than standard charts say. With 1.01 at 100, 2.01 is worth 47 and 3.01 is worth 25. A standard superflex chart has them at 13.5 and 2.6.</p>
+  <p>On the classes it never saw, these values missed by 16 points per pick, against 28 for the standard chart's shape. The first round returned 2.7 times as much as the second, and these values said 2.6, where the standard chart says 6.7.</p>
+  <p>Quarterbacks hold 28% of all the value in this format, against 9% in a 1QB, 4-point league. Almost all of that comes from the second QB slot, not the 6-point TDs.</p>
+
+  <h3>What surprised me</h3>
+  <p>How early running backs fade. The numbers say sell by 26, receivers by 27 and tight ends by 29. Quarterbacks barely decline until their mid thirties.</p>
+
+  <h3>What didn't work</h3>
+  <p>Early firsts come out too low. The 2020–2023 first round did 38% better than expected, partly because rookie receivers now produce sooner. Real drafters also beat my rebuilt draft order, so that's the weakest part.</p>
+
+  <div class="btns" style="margin-top:44px"><a class="btn solid" href="https://hughod.com/dynasty-superflex-values/">See the full project</a><a class="btn" href="https://github.com/HughFOD/dynasty-superflex-values">Code on GitHub</a></div>
+  <p class="back"><a href="../projects.html">← All projects</a></p>
+</article>
+</main>
+<div class="wrap"><footer>© 2026 Hugh O'Donnell</footer></div>
+</body>
+</html>
