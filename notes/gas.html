@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes: Natural Gas Storage Forecast · Hugh O'Donnell</title>
+<title>Notes: Natural Gas Storage Forecast | Hugh O'Donnell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=11">
-<meta name="description" content="Hugh O'Donnell, data scientist. Models on soccer betting, baseball umpires, river flows and natural gas.">
+<link rel="stylesheet" href="../style.css?v=12">
+<link rel="canonical" href="https://hughod.com/notes/gas.html">
+<meta name="description" content="A weather model for the weekly EIA gas storage report: misses by 13 Bcf on average against 31 for the 5-year average, tested on 258 weeks it never saw.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hugh O'Donnell">
-<meta property="og:title" content="Hugh O'Donnell">
-<meta property="og:description" content="Data scientist building models on soccer betting, baseball umpires, river flows and natural gas.">
+<meta property="og:title" content="Notes: Natural Gas Storage Forecast">
+<meta property="og:description" content="A weather model for the weekly EIA gas storage report: misses by 13 Bcf on average against 31 for the 5-year average, tested on 258 weeks it never saw.">
 <meta property="og:image" content="https://hughod.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://hughod.com/">
+<meta property="og:url" content="https://hughod.com/notes/gas.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -36,20 +37,20 @@
 <main class="wrap">
 <article class="post pagehead">
   <p class="label">Notes · Project 03</p>
-  <h2>Natural Gas Storage Forecast</h2>
+  <h1 class="note">Natural Gas Storage Forecast</h1>
   <p class="sub">Python · 2018–2026 data · 4 min read</p>
 
   <h3>The question</h3>
-  <p>Every Thursday the US government reports how much natural gas went into or out of storage the week before. Traders watch it closely. Can you predict the number before it comes out, using only the weather?</p>
+  <p>Every Thursday the US government reports how much natural gas went into or out of storage the week before. Traders watch it closely. Can you predict the number before it comes out, mostly from the weather?</p>
 
   <h3>Why it's useful</h3>
-  <p>The weekly storage report moves natural gas prices. A good estimate before it comes out helps traders and utilities, and it shows how much of the market is really just weather.</p>
+  <p>The weekly storage report moves natural gas prices, so a good estimate before it comes out is a starting point for traders and utilities. It also shows how much of the number is really just weather.</p>
 
   <h3>What I did</h3>
-  <ul><li>Turned daily temperatures in 17 cities into heating and cooling demand for each week.</li><li>Compared six methods, from the industry's standard 5-year average to ridge regression and gradient boosting.</li><li>Tested week by week: each forecast only used data from before that Thursday.</li><li>Made every modelling choice on 2018–2021, then scored it on 2022 to November 2026 (253 weeks).</li></ul>
+  <ul><li>Turned daily temperatures in 17 cities into heating and cooling demand for each week.</li><li>Compared six methods, from the industry's standard 5-year average to ridge regression and gradient boosting.</li><li>Tested week by week: each forecast only used data from before that Thursday.</li><li>Made every modelling choice on 2018–2021, then scored it on 2022 to November 2026 (258 weeks).</li></ul>
 
   <h3>What I found</h3>
-  <p>The best model misses by 13 billion cubic feet a week on average. The standard 5-year average misses by 31.</p><p>Winter is where weather helps most: 15 vs. 54. Cold snaps cause the big swings, and they show up in temperature data.</p><p>Simple beat fancy. Ridge regression beat gradient-boosted trees.</p><p>The biggest miss was Winter Storm Uri in February 2021, when frozen wells cut supply on top of the cold.</p>
+  <p>The best model misses by 13 billion cubic feet a week on average. The standard 5-year average misses by 31.</p><p>Winter is where weather helps most: 15 vs. 54. Cold snaps cause the big swings, and they show up in temperature data.</p><p>It beats the 5-year average easily, but not the analyst survey traders actually use: it was closer than the analysts in only 1 of 6 live weeks so far, and a simple trading test lost money.</p><p>The biggest miss in the whole record was Winter Storm Uri in February 2021, during the years used to build the model, when frozen wells cut supply on top of the cold.</p>
 
   <h3>What surprised me</h3>
   <p>Simple beat fancy. Plain ridge regression was more accurate than gradient-boosted trees, both on the years used to choose it and on the years after.</p>

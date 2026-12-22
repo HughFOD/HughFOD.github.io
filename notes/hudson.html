@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes: Hudson River Gauge Check · Hugh O'Donnell</title>
+<title>Notes: Hudson River Gauge Check | Hugh O'Donnell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=11">
-<meta name="description" content="Hugh O'Donnell, data scientist. Models on soccer betting, baseball umpires, river flows and natural gas.">
+<link rel="stylesheet" href="../style.css?v=12">
+<link rel="canonical" href="https://hughod.com/notes/hudson.html">
+<meta name="description" content="Checking three USGS river gauges against each other found a year-long calibration drift at Green Island, plus flow forecasts with 25% less error than no-change.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hugh O'Donnell">
-<meta property="og:title" content="Hugh O'Donnell">
-<meta property="og:description" content="Data scientist building models on soccer betting, baseball umpires, river flows and natural gas.">
+<meta property="og:title" content="Notes: Hudson River Gauge Check">
+<meta property="og:description" content="Checking three USGS river gauges against each other found a year-long calibration drift at Green Island, plus flow forecasts with 25% less error than no-change.">
 <meta property="og:image" content="https://hughod.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://hughod.com/">
+<meta property="og:url" content="https://hughod.com/notes/hudson.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -36,8 +37,8 @@
 <main class="wrap">
 <article class="post pagehead">
   <p class="label">Notes · Project 02</p>
-  <h2>Hudson River Gauge Check</h2>
-  <p class="sub">Python · 2022–2025 data · 4 min read</p>
+  <h1 class="note">Hudson River Gauge Check</h1>
+  <p class="sub">Python · 2022–2026 data · 4 min read</p>
 
   <h3>The question</h3>
   <p>Can I trust a river gauge, and can I predict it? Above Troy, the upper Hudson and the Mohawk join and flow past a third gauge at Green Island. Water is conserved, so the three gauges should agree. If they don't, one of them is wrong.</p>
@@ -47,15 +48,15 @@
 
   <h3>What I did</h3>
   <ul>
-    <li>Pulled four years of 15-minute readings from three USGS gauges.</li>
+    <li>Pulled five years of 15-minute readings from three USGS gauges.</li>
     <li>Flagged bad data: ice, stuck sensors, spikes, gaps and duplicates.</li>
     <li>Checked that flow in equals flow out, allowing for the time water takes to travel.</li>
     <li>Built models to forecast Green Island flow 6, 12 and 24 hours ahead, and compared them with just assuming nothing changes.</li>
   </ul>
 
   <h3>What I found</h3>
-  <p>On a typical day the gauges agree within 5%. From December 2022 to November 2023 they were off by about 2,600 cubic feet per second, which points to a calibration error at one gauge.</p>
-  <p>The best forecast was 20% more accurate than assuming nothing changes, 12 hours ahead.</p>
+  <p>On a typical day the gap between flow in and flow out is about 6%. From November 2022 to December 2023 Green Island read about 2,100 cubic feet per second more than the two rivers feeding it (95% range 1,500–2,800), which points to that gauge drifting out of calibration.</p>
+  <p>The best forecast had 25% less error than assuming the river stays the same.</p>
 
   <h3>What surprised me</h3>
   <p>The basic sensor checks missed a year-long problem completely. Every reading looked normal on its own. It only showed up when I checked the three gauges against each other.</p>

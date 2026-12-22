@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes: Dynasty Superflex Values · Hugh O'Donnell</title>
+<title>Notes: Dynasty Superflex Values | Hugh O'Donnell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=11">
-<meta name="description" content="Hugh O'Donnell, data scientist. Models on soccer betting, baseball umpires, river flows and natural gas.">
+<link rel="stylesheet" href="../style.css?v=12">
+<link rel="canonical" href="https://hughod.com/notes/dynasty.html">
+<meta name="description" content="What each dynasty rookie pick is worth in a superflex, PPR, TE-premium league, how positions age, and why quarterbacks matter so much more.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hugh O'Donnell">
-<meta property="og:title" content="Hugh O'Donnell">
-<meta property="og:description" content="Data scientist building models on soccer betting, baseball umpires, river flows and natural gas.">
+<meta property="og:title" content="Notes: Dynasty Superflex Values">
+<meta property="og:description" content="What each dynasty rookie pick is worth in a superflex, PPR, TE-premium league, how positions age, and why quarterbacks matter so much more.">
 <meta property="og:image" content="https://hughod.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://hughod.com/">
+<meta property="og:url" content="https://hughod.com/notes/dynasty.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -36,7 +37,7 @@
 <main class="wrap">
 <article class="post pagehead">
   <p class="label">Notes · Project 05</p>
-  <h2>Dynasty Superflex Values</h2>
+  <h1 class="note">Dynasty Superflex Values</h1>
   <p class="sub">Python · 2010–2025 data · 4 min read</p>
 
   <h3>The question</h3>
@@ -49,8 +50,8 @@
   <ul><li>Scored every QB, RB, WR and TE season from 2010 to 2025 with my league's rules, using free nflverse data.</li><li>Worked out replacement level each season: fill every lineup with the best players, and the best one left over is the free option. A player's value is what he scores above that.</li><li>Valued every drafted player on his first five seasons, plus seasons six to ten projected from age curves for his position.</li><li>Rebuilt each 2010–2019 rookie draft from NFL draft pick, position and age, since there's no usable rookie ADP before 2020, and averaged what each pick returned.</li><li>Chose everything on 2010–2019, then tested it on the 2020–2023 classes using real rookie-draft ADP from MyFantasyLeague.</li></ul>
 
   <h3>What I found</h3>
-  <p>Picks hold their value much longer than standard charts say. With 1.01 at 100, 2.01 is worth 47 and 3.01 is worth 25. A standard superflex chart has them at 13.5 and 2.6.</p>
-  <p>On the classes it never saw, these values missed by 16 points per pick, against 28 for the standard chart's shape. The first round returned 2.7 times as much as the second, and these values said 2.6, where the standard chart says 6.7.</p>
+  <p>Picks hold their value much longer than standard charts say. In my 10-team league, with 1.01 at 100, 2.01 is worth 47 and 3.01 is worth 25. A standard superflex chart has them at 13.5 and 2.6.</p>
+  <p>On the classes it never saw, these values predicted average points by pick better: off by 16 points per pick, against 28 for the standard chart's shape. Trade charts also price in things like roster spots, so they're steeper on purpose. This tests points, not trade value. The first round returned 2.7 times as much as the second, and these values said 2.6, where the standard chart says 6.7.</p>
   <p>Quarterbacks hold 28% of all the value in this format, against 9% in a 1QB, 4-point league. Almost all of that comes from the second QB slot, not the 6-point TDs.</p>
 
   <h3>What surprised me</h3>
