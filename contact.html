@@ -31,12 +31,24 @@
 </div>
 <section>
   <div class="links">
-    <a href="mailto:hugh@coolabah.org">Email <span>hugh@coolabah.org</span></a>
+    <a href="mailto:hugh@coolabah.org" id="email" title="Click to copy">Email <span>hugh@coolabah.org · copy</span></a>
     <a href="https://www.linkedin.com/in/hughfodonnell">LinkedIn <span>linkedin.com/in/hughfodonnell ↗</span></a>
     <a href="https://github.com/HughFOD">GitHub <span>github.com/HughFOD ↗</span></a>
   </div>
 </section>
 </main>
 <div class="wrap"><footer>© 2026 Hugh O'Donnell</footer></div>
+<script>
+(function(){
+  var a=document.getElementById("email"), s=a.querySelector("span"), addr="hugh@coolabah.org", t;
+  function done(){ s.textContent=addr+" · copied ✓"; clearTimeout(t); t=setTimeout(function(){ s.textContent=addr+" · copy"; },2000); }
+  a.addEventListener("click",function(e){
+    if(navigator.clipboard&&window.isSecureContext){ e.preventDefault(); navigator.clipboard.writeText(addr).then(done,function(){ location.href=a.href; }); return; }
+    var x=document.createElement("textarea"); x.value=addr; x.setAttribute("readonly",""); x.style.position="fixed"; x.style.opacity="0";
+    document.body.appendChild(x); x.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    document.body.removeChild(x); if(ok){ e.preventDefault(); done(); }
+  });
+})();
+</script>
 </body>
 </html>
