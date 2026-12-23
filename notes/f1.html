@@ -47,18 +47,18 @@
   <p>Tyre wear decides when teams pit and which tyres they use, and that often decides the race. A forecast before the race is what a pit strategy is built on.</p>
 
   <h3>What I did</h3>
-  <ul><li>Collected lap-by-lap timing for 192 Grands Prix since 2018 (212,182 laps), plus 5,800 long runs from practice and sprints.</li><li>Kept only laps that show real pace: no safety cars, pit laps, wet tyres or laps stuck in traffic.</li><li>Fitted one equation per race that splits each lap into driver pace, fuel burn, tyre compound and tyre wear. Pit stops reset tyre age but not fuel, which is what lets the two be told apart.</li><li>Forecast each race's wear from earlier races at that track, then adjusted it using that weekend's practice long runs.</li><li>Chose every setting on 2023 only, then tested on 2024 to November 2026.</li></ul>
+  <ul><li>Collected lap-by-lap timing for 194 Grands Prix since 2018 (214,479 laps), plus 5,859 long runs from practice and sprints.</li><li>Kept only laps that show real pace: no safety cars, pit laps, wet tyres or laps stuck in traffic.</li><li>Fitted one equation per race that splits each lap into driver pace, fuel burn, tyre compound and tyre wear. Pit stops reset tyre age but not fuel, which is what lets the two be told apart.</li><li>Forecast each race's wear from earlier races at that track, then adjusted it using that weekend's practice long runs.</li><li>Chose every setting on seasons up to 2023, then tested on 2024 to 2026.</li></ul>
 
   <h3>What I found</h3>
-  <p>The forecast's average miss is 0.95 s on how much time a 20-lap stint loses, across 1,635 stints. That's against 1.01 s for a typical race's wear curve and 1.46 s if tyre wear is ignored. Most of the gain comes from that weekend's practice running.</p>
-  <p>Pre-race pit plans pick the right number of stops in 84% of dry races, judged against the best plan in hindsight from the same model.</p>
-  <p>Most of what's left can't be forecast. Stints that should behave the same still differ by about 0.6 s, because of how hard drivers push, traffic and tyre management.</p>
+  <p>The forecast's average miss is 0.95 s on how much time a 20-lap stint loses, across 1,702 stints. That's against 1.02 s for a typical race's wear curve and 1.48 s if tyre wear is ignored. Most of the gain comes from modelling wear at all; that weekend's practice running adds a little.</p>
+  <p>Pre-race pit plans pick the same number of stops as the model's best plan in hindsight in 83% of dry races. Replaying real races with overtaking, they finish level with the teams' own plans.</p>
+  <p>Most of what's left can't be forecast. Stints that should behave the same still differ by about 0.6 s, because of traffic and how drivers manage their tyres.</p>
 
   <h3>What surprised me</h3>
-  <p>The tyre choice. The pre-race plans start on softs 72% of the time, but winners only do 15% of the time. In race trim, new softs, mediums and hards come out within about a tenth of a second of each other, so the model sees little reason to avoid softs. Teams know softs also grain, overheat and fall off a cliff, and lap times alone don't show that.</p>
+  <p>The tyre choice. The pre-race plans start on softs 71% of the time, but winners only do 16% of the time. In race trim, new softs, mediums and hards come out within about a tenth of a second of each other, so the model sees little reason to avoid softs. Teams know things lap times don't show: by Sunday most softs are used sets from qualifying, drivers manage their pace, and softs grain, overheat and fall off a cliff.</p>
 
   <h3>What I'd do next</h3>
-  <p>I tested 12 ideas to improve it and kept 2: adding the 2018 season, and using practice long runs. Next would be modelling track position and undercuts, so plans are judged on finishing position rather than raw race time.</p>
+  <p>I tested about 20 ideas and kept a few: the 2018 season, practice long runs, and stopping early when a safety car comes out, which looks promising but isn't proven yet. Plans are now also judged on finishing position, by replaying races with overtaking. Next would be tracking which tyre sets each driver has left, and letting the other cars react to undercuts. Each race is now forecast before it starts and scored after.</p>
 
   <div class="btns" style="margin-top:44px"><a class="btn solid" href="https://hughod.com/f1-tyre-degradation/">See the full project</a><a class="btn" href="https://github.com/HughFOD/f1-tyre-degradation">Code on GitHub</a></div>
   <p class="back"><a href="../projects.html">← All projects</a></p>
