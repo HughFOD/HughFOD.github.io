@@ -44,13 +44,13 @@
   <p>Umpires miss around 10 ball-strike calls a game. Are those misses random, or do they lean in predictable ways, like on two-strike counts or at the edges of the zone?</p>
 
   <h3>Why it's useful</h3>
-  <p>MLB is moving toward letting teams challenge ball-strike calls. Knowing when and where umpires tend to miss tells a team when a challenge is worth it, and makes the game fairer.</p>
+  <p>Since the 2026 season, MLB teams can challenge ball-strike calls. Knowing when and where umpires tend to miss tells a team when a challenge is worth it, and makes the game fairer.</p>
 
   <h3>What I did</h3>
   <ul><li>Team project with Akhil Munipalli and Soham Panigrahi for Applied Machine Learning at Stevens.</li><li>Used MLB Statcast data for every taken pitch: location, count, batter and pitch type.</li><li>Trained models to predict whether each pitch is called a strike, on 2024 and tested on 2025.</li><li>Rated every umpire's accuracy, with a 95% range on every number.</li></ul>
 
   <h3>What I found</h3>
-  <p>In 2025 umpires matched the measured strike zone 92.9% of the time, about 10.8 missed calls a game. On pitches within 2 inches of the edge, that drops to 73%.</p><p>The best model predicts the umpire's call 94% of the time, across 368,845 pitches.</p>
+  <p>In 2025 umpires matched the measured strike zone 92.9% of the time, about 10.8 missed calls a game. On pitches within 2 inches of the edge, that drops to 73%.</p><p>In 2026 it was 93.5% and 9.9 missed calls a game, counting the original calls before any challenge. The zone is measured differently that year, so the two seasons aren't a perfect comparison.</p><p>The best model predicts the umpire's call 94% of the time, across 368,845 pitches.</p>
 
   <p>With the new challenge system in 2026, challenges fixed about a quarter of umpire misses. Bigger misses were more likely to be challenged, but most misses of every size still stood.</p>
 

@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=12">
 <link rel="canonical" href="https://hughod.com/notes/gas.html">
-<meta name="description" content="A weather model for the weekly EIA gas storage report: misses by 13 Bcf on average against 31 for the 5-year average, tested on 258 weeks it never saw.">
+<meta name="description" content="A weather model for the weekly EIA gas storage report: misses by 12 Bcf on average against 31 for the 5-year average, tested on 259 weeks.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hugh O'Donnell">
 <meta property="og:title" content="Notes: Natural Gas Storage Forecast">
-<meta property="og:description" content="A weather model for the weekly EIA gas storage report: misses by 13 Bcf on average against 31 for the 5-year average, tested on 258 weeks it never saw.">
+<meta property="og:description" content="A weather model for the weekly EIA gas storage report: misses by 12 Bcf on average against 31 for the 5-year average, tested on 259 weeks.">
 <meta property="og:image" content="https://hughod.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,16 +47,16 @@
   <p>The weekly storage report moves natural gas prices, so a good estimate before it comes out is a starting point for traders and utilities. It also shows how much of the number is really just weather.</p>
 
   <h3>What I did</h3>
-  <ul><li>Turned daily temperatures in 17 cities into heating and cooling demand for each week.</li><li>Compared six methods, from the industry's standard 5-year average to ridge regression and gradient boosting.</li><li>Tested week by week: each forecast only used data from before that Thursday.</li><li>Made every modelling choice on 2018–2021, then scored it on 2022 to November 2026 (258 weeks).</li></ul>
+  <ul><li>Turned daily temperatures in 21 cities into heating and cooling demand for each week.</li><li>Compared nine methods, from the industry's standard 5-year average to gradient boosting and ridge regression with supply data added.</li><li>Tested week by week: each forecast only used data from before that Thursday.</li><li>Made every modelling choice on 2018–2021, then scored it on 2022 to December 2026 (259 weeks). I did look at those later weeks while improving it, so that score is a little flattering.</li></ul>
 
   <h3>What I found</h3>
-  <p>The best model misses by 13 billion cubic feet a week on average. The standard 5-year average misses by 31.</p><p>Winter is where weather helps most: 15 vs. 54. Cold snaps cause the big swings, and they show up in temperature data.</p><p>It beats the 5-year average easily, but not the analyst survey traders actually use: it was closer than the analysts in only 1 of 6 live weeks so far, and a simple trading test lost money.</p><p>The biggest miss in the whole record was Winter Storm Uri in February 2021, during the years used to build the model, when frozen wells cut supply on top of the cold.</p>
+  <p>As of December 2026, the best model misses by 12 billion cubic feet a week on average. The standard 5-year average misses by 31.</p><p>Winter is where weather helps most: 13 vs. 52. Cold snaps cause the big swings, and they show up in temperature data.</p><p>It beats the 5-year average easily, but not the analyst survey traders actually use: it was closer than the analysts in only 1 of 6 live weeks as of December 2026, and a simple trading test lost money.</p><p>The biggest miss in the whole record was Winter Storm Uri in February 2021, during the years used to build the model, when frozen wells cut supply on top of the cold.</p>
 
   <h3>What surprised me</h3>
   <p>Simple beat fancy. Plain ridge regression was more accurate than gradient-boosted trees, both on the years used to choose it and on the years after.</p>
 
   <h3>What I'd do next</h3>
-  <p>Add more than weather, like LNG exports and power demand, since those keep changing how the market behaves.</p>
+  <p>Add LNG exports and power demand. The model still can't see them, and they keep changing how the market behaves.</p>
 
   <div class="btns" style="margin-top:44px"><a class="btn solid" href="https://hughod.com/gas-storage-forecast/">See the full project</a><a class="btn" href="https://github.com/HughFOD/gas-storage-forecast">Code on GitHub</a></div>
   <p class="back"><a href="../projects.html">← All projects</a></p>

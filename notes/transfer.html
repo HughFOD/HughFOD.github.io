@@ -47,11 +47,11 @@
   <p>Clubs spend hundreds of millions on players. A model of market value, plus a stats-only view that ignores reputation, gives a second opinion on who might be over- or underrated.</p>
 
   <h3>What I did</h3>
-  <ul><li>Collected 2,618 players across the Premier League, La Liga, the Bundesliga, Serie A and Ligue 1: match-by-match stats from FotMob and FBref, plus wages, contracts and full value history from Transfermarkt.</li><li>Rebuilt every input as of the day Transfermarkt set each value, so the model never learns from games played after the valuation.</li><li>Trained tree models (LightGBM and Extra Trees) with cross-validation, so every player is scored by a model that never saw him.</li><li>Built a second, stats-only view from performance and club context, with no value history, to see where the numbers and the market disagree.</li><li>Compared everything with the simplest guess: the player's previous valuation.</li></ul>
+  <ul><li>Collected 2,618 players (as of December 2026) across the Premier League, La Liga, the Bundesliga, Serie A and Ligue 1: match-by-match stats from FotMob and FBref, plus wages, contracts and full value history from Transfermarkt.</li><li>Rebuilt every input as of the day Transfermarkt set each value, so the model never learns from games played after the valuation.</li><li>Trained tree models (LightGBM and Extra Trees) with cross-validation, so every player is scored by a model that never saw him.</li><li>Built a second, stats-only view from performance and club context, with no value history, to see where the numbers and the market disagree.</li><li>Compared everything with the simplest guess: the player's previous valuation.</li></ul>
 
   <h3>What I found</h3>
-  <p>The typical miss is 11.8% of a player's Transfermarkt value across the five leagues, and 9.9% in the Premier League, against about 18% for just repeating the last valuation.</p>
-  <p>From stats alone, with no value history, the typical miss is 28.4%. Goalkeepers are the hardest, at about 34%.</p>
+  <p>As of December 2026, the typical miss is 11.8% of a player's Transfermarkt value across the five leagues, and 9.9% in the Premier League, against about 18% for just repeating the last valuation.</p>
+  <p>From stats alone, with no value history, it's 28.4%. Goalkeepers are the hardest, at about 34%.</p>
   <p>A newer version scores 10.6% under a stricter test. It's running alongside the current one until both can be checked against Transfermarkt's winter update.</p>
 
   <h3>What surprised me</h3>
@@ -59,6 +59,8 @@
 
   <h3>What I'd do next</h3>
   <p>Score the estimates I froze on 24 December against Transfermarkt's winter update. That decides which version becomes the main one, and whether the stats view spots players before the market does.</p>
+
+  <div class="btns" style="margin-top:44px"><a class="btn solid" href="https://hughod.com/soccer-transfer-value/">See the full project</a><a class="btn" href="https://github.com/HughFOD/soccer-transfer-value">Code on GitHub</a></div>
   <p class="back"><a href="../projects.html">← All projects</a></p>
 </article>
 </main>
