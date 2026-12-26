@@ -86,6 +86,7 @@ footer{padding:30px 0 50px;font-family:"Space Mono",monospace;font-size:12px;col
   .tl .row{flex-direction:column;gap:4px}
   .proj{grid-template-columns:36px 1fr}
   .proj .meta,.proj p{grid-column:2}
+  .proj .meta{white-space:normal}
   .hero{padding:50px 0 60px}
   nav{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 0}
   nav .tabs{gap:2px;margin-left:-8px}
